@@ -1,0 +1,42 @@
+<%= turbo_stream_from "download_#{@download.id}" %>
+
+<div class="page-header">
+  <div>
+    <h1><%= @download.title.presence || "Download ##{@download.id}" %></h1>
+    <p class="url-label"><%= @download.url %></p>
+  </div>
+  <div id="status_<%= @download.id %>">
+    <%= render "status_badge", download: @download %>
+  </div>
+</div>
+
+<div class="download-meta">
+  <span><strong>Formato</strong> <%= @download.mode.upcase %></span>
+  <span><strong>Navegador</strong> <%= @download.browser %></span>
+  <span><strong>Iniciado</strong> <%= @download.created_at.strftime("%d/%m/%Y %H:%M") %></span>
+</div>
+
+<div class="log-container">
+  <div class="log-header">
+    <span>Output</span>
+    <% if @download.running? %>
+      <span class="live-indicator">ao vivo</span>
+    <% elsif @download.done? %>
+      <span style="color: #22c55e;">concluido</span>
+    <% elsif @download.failed? %>
+      <span style="color: #ef4444;">falhou</span>
+    <% end %>
+  </div>
+  <div class="log-body" id="log_<%= @download.id %>" data-controller="log-scroll">
+    <% @download.log.to_s.each_line do |line| %>
+      <%= render "log_line", line: line.chomp %>
+    <% end %>
+  </div>
+</div>
+
+<div class="download-actions">
+  <%= link_to "Voltar", root_path %>
+  <% if @download.done? || @download.failed? %>
+    <%= link_to "Novo Download", new_download_path, class: "btn-primary" %>
+  <% end %>
+</div>

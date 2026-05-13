@@ -1,0 +1,37 @@
+<div class="page-header">
+  <h1>Novo Download</h1>
+</div>
+
+<div class="form-card">
+  <%= form_with model: @download do |f| %>
+    <% if @download.errors.any? %>
+      <div class="form-errors">
+        <% @download.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :url, "URL do YouTube" %>
+      <%= f.url_field :url, placeholder: "https://www.youtube.com/watch?v=...", autofocus: true %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :mode, "Formato" %>
+        <%= f.select :mode, [["Video (MP4)", "video"], ["Audio (MP3)", "audio"]] %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :browser, "Navegador (cookies)" %>
+        <%= f.select :browser, Download::BROWSERS.map { |b| [b.capitalize, b] } %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Iniciar Download", class: "btn-primary" %>
+      <%= link_to "Cancelar", root_path %>
+    </div>
+  <% end %>
+</div>

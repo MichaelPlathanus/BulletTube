@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+
+# CLI standalone — roda sem Rails
+$LOAD_PATH.unshift File.expand_path("../lib", __dir__)
+
+require "fileutils"
+require "thor"
+require "yt_extractor/ui"
+require "yt_extractor/downloader"
+require "yt_extractor/cli"
+
+YtExtractor::CLI.start(ARGV)

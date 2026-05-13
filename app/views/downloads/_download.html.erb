@@ -1,0 +1,21 @@
+<div class="download-card" id="<%= dom_id(download) %>">
+  <div class="download-card-body">
+    <div style="min-width: 0; flex: 1;">
+      <p class="download-title">
+        <%= link_to download.title.presence || "Download ##{download.id}", download_path(download) %>
+      </p>
+      <p class="download-url"><%= download.url %></p>
+      <p class="download-meta-inline">
+        <span><%= download.mode.upcase %></span>
+        <span><%= download.browser %></span>
+        <span><%= download.created_at.strftime("%d/%m %H:%M") %></span>
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; flex-shrink: 0;">
+      <%= render "status_badge", download: download %>
+      <%= button_to download_path(download), method: :delete, form: { data: { turbo_confirm: "Remover este download?" } }, class: "btn-delete" do %>
+        &times;
+      <% end %>
+    </div>
+  </div>
+</div>

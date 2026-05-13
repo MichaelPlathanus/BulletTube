@@ -1,0 +1,62 @@
+<div class="hero">
+  <img src="/logo.png" alt="YT Extractor" class="hero-logo">
+  <p class="hero-sub">Baixe videos e audio do YouTube com suporte a videos privados</p>
+</div>
+
+<div class="form-card" data-controller="download-form">
+  <%= form_with model: @download, url: downloads_path do |f| %>
+    <% if @download.errors.any? %>
+      <div class="form-errors">
+        <% @download.errors.full_messages.each do |msg| %><p><%= msg %></p><% end %>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :url, "URL do YouTube" %>
+      <%= f.url_field :url, placeholder: "https://www.youtube.com/watch?v=...", autofocus: true %>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <%= f.label :mode, "Formato" %>
+        <%= f.select :mode,
+              [["Video (MP4)", "video"], ["Audio (MP3)", "audio"]],
+              {},
+              "data-download-form-target": "modeSelect",
+              "data-action": "change->download-form#update" %>
+      </div>
+
+      <div class="form-group">
+        <label for="download_quality" data-download-form-target="qualityLabel">Qualidade</label>
+        <%= f.select :quality, [
+              ["Melhor disponivel", "best"],
+              ["1080p (Full HD)", "1080p"],
+              ["720p (HD)", "720p"],
+              ["480p (SD)", "480p"],
+              ["360p", "360p"]
+            ],
+            {},
+            "data-download-form-target": "qualitySelect" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :browser, "Navegador (cookies)" %>
+        <%= f.select :browser, Download::BROWSERS.map { |b| [b.capitalize, b] } %>
+      </div>
+    </div>
+
+    <div class="form-actions" style="justify-content: center;">
+      <%= f.submit "Baixar", class: "btn-primary btn-lg" %>
+    </div>
+  <% end %>
+</div>
+
+<% if @downloads.any? %>
+  <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Recentes</h2>
+    <%= link_to "Ver todos", downloads_path, style: "font-size: 0.8rem; color: var(--text-muted);" %>
+  </div>
+  <div class="downloads-list">
+    <%= render @downloads %>
+  </div>
+<% end %>
